@@ -8,3 +8,7 @@ ignored `.env` file to a local API address with a trailing slash.
 Keep this checkout beside `dream-car-v2-back-end`. Deployment, PostgreSQL data migration,
 private settings, and the one-command server launcher are documented in the
 [backend deployment guide](https://github.com/saneag/dream-car-v2-back-end/blob/master/DEPLOYMENT.md).
+
+The `/version` page shows this build's commit and time (`GIT_COMMIT` and
+`BUILT_AT` build args, baked in as `REACT_APP_GIT_COMMIT` and
+`REACT_APP_BUILT_AT`) next to the backend's `/api/version`.

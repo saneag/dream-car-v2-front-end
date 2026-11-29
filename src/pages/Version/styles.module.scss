@@ -1,0 +1,57 @@
+.root {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    padding-top: 6rem;
+
+    h1 {
+        margin: 0;
+    }
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.card {
+    min-width: 280px;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+
+    h2 {
+        margin: 0 0 1rem;
+        font-size: 1.1rem;
+    }
+
+    dl,
+    dl div {
+        margin: 0;
+    }
+
+    dl {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    dt {
+        opacity: 0.7;
+    }
+
+    dd {
+        margin: 0;
+        font-family: monospace;
+    }
+}
