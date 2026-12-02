@@ -2,9 +2,12 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import qs from 'qs'
 import { useSelector, useDispatch } from 'react-redux'
-import { Cars, Modal, Pagination, Search, Sort, Skeleton, ShowCarsBtns } from '../components/index.js'
+import { Cars, Modal, Pagination, Search, Sort, Skeleton } from '../components/index.js'
 import { fetchCars } from '../redux/slices/carsSlice'
 import { setCarsLimit, setPage, setFilter } from '../redux/slices/sortSlice'
+
+const COLUMN_STEP = 320
+const ROW_STEP = 240
 
 function Home() {
     const navigate = useNavigate()
@@ -36,24 +39,46 @@ function Home() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [page, carsLimit, sortBy, sortOrder, search])
 
+    const galleryRef = React.useRef(null)
+    const measuredLimit = React.useRef(null)
+    const [fitted, setFitted] = React.useState(false)
+
     React.useEffect(() => {
+        if (!fitted) return
         dispatch(fetchCars({ page, carsLimit, sortBy, sortOrder, search }))
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [page, carsLimit, search, sortBy, sortOrder])
+    }, [fitted, page, carsLimit, search, sortBy, sortOrder])
 
     React.useEffect(() => {
         dispatch(setPage(1))
-        dispatch(setCarsLimit(12))
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [search])
 
+    React.useEffect(() => {
+        const gallery = galleryRef.current
+        const fit = () => {
+            const columns = Math.max(1, Math.floor((gallery.clientWidth + 20) / COLUMN_STEP))
+            const rows = Math.max(1, Math.floor((gallery.clientHeight + 20) / ROW_STEP))
+            const limit = columns * rows
+            if (limit === measuredLimit.current) return
+            if (measuredLimit.current !== null) dispatch(setPage(1))
+            measuredLimit.current = limit
+            dispatch(setCarsLimit(limit))
+            setFitted(true)
+        }
+        fit()
+        const observer = new ResizeObserver(fit)
+        observer.observe(gallery)
+        return () => observer.disconnect()
+    }, [dispatch])
+
     return (
-        <main>
+        <main className='home'>
             <div className='top_options'>
                 <Search />
                 <Sort />
             </div>
-            <div className="cars_gallery">
+            <div className="cars_gallery" ref={galleryRef}>
                 {
                     status === 'error' ? navigate('/error') :
                         status === 'loading' ? [...Array(carsLimit)].map((_, index) => <Skeleton key={index} />) :
@@ -62,7 +87,6 @@ function Home() {
             </div>
             {selectedCar && <Modal />}
             <Pagination />
-            <ShowCarsBtns />
         </main>
     )
 }
