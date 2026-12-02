@@ -1,15 +1,6 @@
 main {
     padding-top: 100px;
 
-    &.home {
-        box-sizing: border-box;
-        height: calc(100dvh - 40px);
-        margin: 0;
-        padding-top: 80px;
-        display: flex;
-        flex-direction: column;
-    }
-
     .top_options {
         width: 90%;
         margin: 0 auto;
@@ -25,17 +16,11 @@ main {
 
     .cars_gallery {
         display: grid;
-        grid-template-columns: repeat(auto-fill, 300px);
-        grid-auto-rows: var(--row-height, 220px);
-        justify-content: center;
-        align-content: center;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         grid-gap: 20px;
-        align-items: start;
+        align-items: center;
         justify-items: center;
-        margin: 20px 20px 0;
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
+        margin: 0px 20px;
     }
 
     .show_btns {
@@ -67,9 +52,6 @@ footer {
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    box-sizing: border-box;
-    min-height: 40px;
     padding-bottom: 10px;
 
     p {

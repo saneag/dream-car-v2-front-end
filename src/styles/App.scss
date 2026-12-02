@@ -7,10 +7,6 @@
 
 html {
     scroll-behavior: smooth;
-
-    &:has(main.home) {
-        overflow: hidden;
-    }
 }
 
 ::-webkit-scrollbar {
