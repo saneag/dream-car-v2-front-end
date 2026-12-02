@@ -114,9 +114,13 @@ function ShowHelpBtns({ carID }) {
                 <FontAwesomeIcon
                     icon={faXmark}
                     className={styles.delete}
+                    role='button'
+                    tabIndex={0}
+                    aria-label='Delete car'
                     onClick={removeCar}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') removeCar() }}
                 />
-                <Link to={`/cars/${carID}`}><FontAwesomeIcon icon={faPen} className={styles.edit} /></Link>
+                <Link to={`/cars/${carID}`} aria-label='Edit car'><FontAwesomeIcon icon={faPen} className={styles.edit} /></Link>
             </motion.div>
         </div>
     )
