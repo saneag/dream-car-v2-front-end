@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom';
 import { setSelectedCar } from '../../redux/slices/showModalCarSlice';
 
 import axios from '../../utils/axios';
+import errorMessage from '../../utils/errorMessage';
+import { toast } from 'react-toastify';
 
 import { motion } from 'framer-motion';
 
@@ -91,8 +93,12 @@ function Car(car) {
 function ShowHelpBtns({ carID }) {
     const removeCar = async () => {
         if (window.confirm('Are you sure you want to delete this car?')) {
-            await axios.delete(`/cars/${carID}`)
-            window.location.reload()
+            try {
+                await axios.delete(`/cars/${carID}`)
+                window.location.reload()
+            } catch (error) {
+                toast.error(errorMessage(error))
+            }
         }
     }
     return (

@@ -7,6 +7,7 @@ import imageCompression from 'browser-image-compression';
 import { motion } from 'framer-motion';
 import { toast } from 'react-toastify';
 import axios from '../../../utils/axios';
+import errorMessage from '../../../utils/errorMessage';
 import { generateId } from '../../../utils/randomHashImages';
 
 export default function ImageDisplay({ setIsLoading, form }) {
@@ -38,8 +39,8 @@ export default function ImageDisplay({ setIsLoading, form }) {
             try {
                 const { data } = await axios.post('/upload', formData);
                 form.setValue('imageUrl', data.url);
-            } catch {
-                toast.error('Could not upload the image');
+            } catch (error) {
+                toast.error(errorMessage(error));
             }
         } finally {
             setIsLoading(false);

@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import axios from '../../utils/axios';
+import errorMessage from '../../utils/errorMessage';
 
 import ShowInputs from '../../components/ShowInputs';
 
@@ -44,8 +45,8 @@ function AddCar() {
                 ? await axios.patch(`/cars/${id}`, form.getValues())
                 : await axios.post('/cars', form.getValues());
             navigate('/');
-        } catch {
-            toast.error('Could not save the car');
+        } catch (error) {
+            toast.error(errorMessage(error));
         } finally {
             setIsLoading(false);
         }
@@ -59,7 +60,7 @@ function AddCar() {
                 .then(({ data }) => {
                     form.reset(data);
                 })
-                .catch(() => toast.error('Could not load the car'))
+                .catch((error) => toast.error(errorMessage(error)))
                 .finally(() => setIsLoading(false));
         }
     }, [id, form]);

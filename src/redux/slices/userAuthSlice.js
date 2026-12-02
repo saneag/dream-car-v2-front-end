@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import axios from '../../utils/axios';
+import errorMessage from '../../utils/errorMessage';
 
 export const fetchAuth = createAsyncThunk(
     'auth/fetchUserData',
@@ -8,7 +9,7 @@ export const fetchAuth = createAsyncThunk(
             const { data } = await axios.post('/auth/login', params);
             return data;
         } catch (error) {
-            return rejectWithValue(error.response.data);
+            return rejectWithValue({ message: errorMessage(error) });
         }
     }
 );
@@ -28,7 +29,7 @@ export const fetchRegister = createAsyncThunk(
             const { data } = await axios.post('/auth/register', params);
             return data;
         } catch (error) {
-            return rejectWithValue(error.response.data);
+            return rejectWithValue({ message: errorMessage(error) });
         }
     }
 );
