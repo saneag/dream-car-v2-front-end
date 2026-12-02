@@ -8,7 +8,10 @@ import { fetchCars } from '../redux/slices/carsSlice'
 import { setCarsLimit, setPage, setFilter } from '../redux/slices/sortSlice'
 
 const COLUMN_STEP = 320
-const ROW_STEP = 240
+const GAP = 20
+const MAX_ROWS = 3
+const MIN_ROW_HEIGHT = 190
+const MAX_ROW_HEIGHT = 220
 
 function Home() {
     const navigate = useNavigate()
@@ -62,8 +65,11 @@ function Home() {
     React.useEffect(() => {
         const gallery = galleryRef.current
         const fit = () => {
-            const columns = Math.max(1, Math.floor((gallery.clientWidth + 20) / COLUMN_STEP))
-            const rows = Math.max(1, Math.floor((gallery.clientHeight + 20) / ROW_STEP))
+            const columns = Math.max(1, Math.floor((gallery.clientWidth + GAP) / COLUMN_STEP))
+            const fitRows = Math.floor((gallery.clientHeight + GAP) / (MIN_ROW_HEIGHT + GAP))
+            const rows = Math.min(MAX_ROWS, Math.max(1, fitRows))
+            const rowHeight = (gallery.clientHeight - (rows - 1) * GAP) / rows
+            gallery.style.setProperty('--row-height', `${Math.floor(Math.min(MAX_ROW_HEIGHT, Math.max(MIN_ROW_HEIGHT, rowHeight)))}px`)
             const limit = columns * rows
             if (limit === measuredLimit.current) return
             if (measuredLimit.current !== null) dispatch(setPage(1))

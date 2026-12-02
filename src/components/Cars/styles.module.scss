@@ -18,7 +18,7 @@
 
     .image {
         width: 300px;
-        height: 169px;
+        height: calc(var(--row-height, 220px) - 51px);
         object-fit: cover;
         border-radius: 10px;
         cursor: pointer;
