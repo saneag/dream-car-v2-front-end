@@ -53,7 +53,7 @@ function Modal() {
                 className={styles.modal_content}
                 onClick={closeModal}>
                 <motion.img
-                    src={`${process.env.REACT_APP_API_URL}${selectedCar.imageUrl}`}
+                    src={`${import.meta.env.REACT_APP_API_URL}${selectedCar.imageUrl}`}
                     initial={{ y: '-100vh' }}
                     animate={{ y: '0px' }}
                 />

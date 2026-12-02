@@ -1,12 +1,12 @@
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 import formatBuiltAt from '../../utils/formatBuiltAt';
 import axios from '../../utils/axios';
 import Version from './index';
 
-jest.mock('../../utils/axios', () => ({
-    __esModule: true,
-    default: { get: jest.fn() },
+vi.mock('../../utils/axios', () => ({
+    default: { get: vi.fn() },
 }));
 
 describe('formatBuiltAt', () => {

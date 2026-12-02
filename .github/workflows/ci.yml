@@ -16,9 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npx react-scripts test --watchAll=false --runInBand
-        env:
-          CI: 'true'
+      - run: npm test
       - run: npm run build
         env:
           REACT_APP_API_URL: /api/

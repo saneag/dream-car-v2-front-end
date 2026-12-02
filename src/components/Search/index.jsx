@@ -1,7 +1,7 @@
 import React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setSearch } from '../../redux/slices/sortSlice'
-import debounce from 'lodash/debounce'
+import debounce from 'lodash.debounce'
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSearch, faX } from '@fortawesome/free-solid-svg-icons'

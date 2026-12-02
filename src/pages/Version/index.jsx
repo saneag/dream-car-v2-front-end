@@ -6,9 +6,9 @@ import formatBuiltAt from '../../utils/formatBuiltAt';
 import styles from './styles.module.scss';
 
 const frontendVersion = {
-    commit: process.env.REACT_APP_GIT_COMMIT || 'unknown',
-    builtAt: process.env.REACT_APP_BUILT_AT || null,
-    environment: process.env.NODE_ENV,
+    commit: import.meta.env.REACT_APP_GIT_COMMIT || 'unknown',
+    builtAt: import.meta.env.REACT_APP_BUILT_AT || null,
+    environment: import.meta.env.MODE,
 };
 
 function Card({ title, version }) {
