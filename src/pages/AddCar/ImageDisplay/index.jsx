@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import imageCompression from 'browser-image-compression';
 import { motion } from 'framer-motion';
+import { toast } from 'react-toastify';
 import axios from '../../../utils/axios';
 import { generateId } from '../../../utils/randomHashImages';
 
@@ -31,19 +32,18 @@ export default function ImageDisplay({ setIsLoading, form }) {
                     type: e.target.files[0].type,
                 });
                 formData.append('image', file);
-            } catch (err) {
-                console.log('something went wrong');
+            } catch {
+                toast.error('Could not process the image');
             }
             try {
                 const { data } = await axios.post('/upload', formData);
                 form.setValue('imageUrl', data.url);
-            } catch (error) {
-                console.log(error);
+            } catch {
+                toast.error('Could not upload the image');
             }
-        } catch (err) {
-            console.log(err);
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     };
 
     return !form.watch('imageUrl') ? (
@@ -68,7 +68,7 @@ export default function ImageDisplay({ setIsLoading, form }) {
             transition={{ duration: 0.5 }}
             className={styles.uploaded_image}>
             <motion.img
-                src={`${process.env.REACT_APP_API_URL}${form.watch(
+                src={`${import.meta.env.REACT_APP_API_URL}${form.watch(
                     'imageUrl'
                 )}`}
                 alt='car'

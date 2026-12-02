@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { toast } from 'react-toastify';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import axios from '../../utils/axios';
@@ -43,11 +44,11 @@ function AddCar() {
                 ? await axios.patch(`/cars/${id}`, form.getValues())
                 : await axios.post('/cars', form.getValues());
             navigate('/');
-        } catch (err) {
-            console.log(err);
+        } catch {
+            toast.error('Could not save the car');
+        } finally {
+            setIsLoading(false);
         }
-
-        setIsLoading(false);
     };
 
     React.useEffect(() => {
@@ -58,13 +59,10 @@ function AddCar() {
                 .then(({ data }) => {
                     form.reset(data);
                 })
-                .catch((err) => {
-                    console.log(err);
-                });
-
-            setIsLoading(false);
+                .catch(() => toast.error('Could not load the car'))
+                .finally(() => setIsLoading(false));
         }
-    }, [id]);
+    }, [id, form]);
 
     if (!localStorage.getItem('token') && !isAuth) {
         return <Navigate to='/' />;
