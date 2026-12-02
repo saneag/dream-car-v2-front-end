@@ -60,6 +60,10 @@ function Car(car) {
                         <motion.img
                             src={`${import.meta.env.REACT_APP_API_URL}${car.imageUrl}`}
                             alt={`${car.brand} ${car.model}`}
+                            width={300}
+                            height={169}
+                            loading='lazy'
+                            decoding='async'
                             className={styles.image}
                             animate={{ opacity: 1 }}></motion.img>
                         {showEditAdmin && <ShowHelpBtns carID={car._id} />}
