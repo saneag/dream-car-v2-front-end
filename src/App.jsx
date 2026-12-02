@@ -24,11 +24,12 @@ const titles = {
 
 function TitleSync() {
     const { pathname } = useLocation();
+    const page = titles[pathname] || (pathname.startsWith('/cars/') && 'Edit car');
     React.useEffect(() => {
-        const page = titles[pathname] || (pathname.startsWith('/cars/') && 'Edit car');
         document.title = page ? `${page} | Dream Car` : 'Dream Car';
-    }, [pathname]);
-    return null;
+    }, [page]);
+    if (pathname === '/version') return null;
+    return <h1 className='visually-hidden'>{page || 'Dream Car'}</h1>;
 }
 
 function App() {
@@ -37,7 +38,7 @@ function App() {
     const theme = useSelector((state) => state.changeTheme.theme);
 
     React.useEffect(() => {
-        dispatch(fetchAuthUser());
+        if (localStorage.getItem('token')) dispatch(fetchAuthUser());
     }, [dispatch]);
 
     const routes = useRoutes(isAuth);

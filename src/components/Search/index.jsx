@@ -39,6 +39,7 @@ function Search() {
                 <input
                     ref={inputRef}
                     className='search_input'
+                    aria-label='Search cars'
                     value={searchValue || search}
                     onChange={e => onChangeInput(e)}
                     placeholder='Cars search ...' />
