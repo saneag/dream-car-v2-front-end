@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 
 import { useRoutes } from './Routes';
-import Footer from './components/Footer';
 import Header from './components/Header';
 
 import { fetchAuthUser, isAuthenticated } from './redux/slices/userAuthSlice';
@@ -53,7 +52,6 @@ function App() {
                     <Header />
                     {routes}
                 </Router>
-                <Footer />
             </div>
             <ToastContainer />
         </div>
