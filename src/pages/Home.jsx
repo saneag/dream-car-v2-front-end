@@ -1,8 +1,9 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import qs from 'qs'
+import { toast } from 'react-toastify'
 import { useSelector, useDispatch } from 'react-redux'
-import { Cars, Modal, Pagination, Search, Sort, Skeleton, ShowCarsBtns } from '../components/index.js'
+import { Cars, Modal, Pagination, Search, Sort, Skeleton } from '../components/index.js'
 import { fetchCars } from '../redux/slices/carsSlice'
 import { setCarsLimit, setPage, setFilter } from '../redux/slices/sortSlice'
 
@@ -10,7 +11,7 @@ function Home() {
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const isMounted = React.useRef(false)
-    const { cars, status } = useSelector(state => state.cars)
+    const { cars, status, error } = useSelector(state => state.cars)
     const { sortBy, sortOrder, page, carsLimit, search } = useSelector(state => state.sort)
     const selectedCar = useSelector(state => state.showModalCar.selectedCar)
 
@@ -42,6 +43,10 @@ function Home() {
     }, [page, carsLimit, search, sortBy, sortOrder])
 
     React.useEffect(() => {
+        if (status === 'error') toast.error(error, { toastId: 'cars-error' })
+    }, [status, error])
+
+    React.useEffect(() => {
         dispatch(setPage(1))
         dispatch(setCarsLimit(12))
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,14 +60,13 @@ function Home() {
             </div>
             <div className="cars_gallery">
                 {
-                    status === 'error' ? navigate('/error') :
+                    status === 'error' ? null :
                         status === 'loading' ? [...Array(carsLimit)].map((_, index) => <Skeleton key={index} />) :
                             cars.map(car => <Cars key={car.brand + car.model + car.price} {...car} />)
                 }
             </div>
             {selectedCar && <Modal />}
             <Pagination />
-            <ShowCarsBtns />
         </main>
     )
 }

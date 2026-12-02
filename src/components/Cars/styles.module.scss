@@ -22,6 +22,10 @@
         object-fit: cover;
         border-radius: 10px;
         cursor: pointer;
+
+        @media (min-width: 1300px) {
+            height: clamp(90px, calc((100vh - 364px) / 3), 169px);
+        }
     }
 
     .info {

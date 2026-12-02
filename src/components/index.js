@@ -4,7 +4,6 @@ import Sort from './Sort'
 import Modal from './Modal'
 import Pagination from './Pagination'
 import Skeleton from './Skeleton'
-import ShowCarsBtns from './ShowCarsBtns'
 
 export {
     Cars,
@@ -12,6 +11,5 @@ export {
     Sort,
     Modal,
     Pagination,
-    Skeleton,
-    ShowCarsBtns
+    Skeleton
 }
